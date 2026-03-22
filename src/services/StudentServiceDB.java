@@ -18,9 +18,9 @@ public class StudentServiceDB {
     public StudentServiceDB() {
         MongoDatabase db = MongoDBConnection.getDatabase();
         if(db != null) {
-            System.out.println("🎉 MongoDB Connected successfully!");
+            System.out.println("MongoDB Connected successfully!");
         } else {
-            System.out.println("❌ MongoDB connection failed!");
+            System.out.println(" MongoDB connection failed!");
             System.exit(0); // Stop app if DB not connected
         }
 
@@ -39,7 +39,7 @@ public class StudentServiceDB {
         // Check if student with same ID exists
         Document existing = collection.find(new Document("id", id)).first();
         if(existing != null) {
-            System.out.println("❌ Student with this ID already exists!");
+            System.out.println("Student with this ID already exists!");
             return;
         }
 
@@ -48,7 +48,7 @@ public class StudentServiceDB {
                                 .append("marks", new Document()); // Empty marks initially
 
         collection.insertOne(student); // Programmatically store in MongoDB
-        System.out.println("✅ Student added to DB!");
+        System.out.println(" Student added to DB!");
     }
 
     // Add / update marks for a student
@@ -58,7 +58,7 @@ public class StudentServiceDB {
 
         Document student = collection.find(new Document("id", id)).first();
         if(student == null) {
-            System.out.println("❌ Student not found!");
+            System.out.println(" Student not found!");
             return;
         }
 
@@ -69,7 +69,7 @@ public class StudentServiceDB {
         try {
             mark = Integer.parseInt(scanner.nextLine());
         } catch (NumberFormatException e) {
-            System.out.println("❌ Invalid marks entered!");
+            System.out.println(" Invalid marks entered!");
             return;
         }
 
@@ -81,7 +81,7 @@ public class StudentServiceDB {
             new Document("$set", new Document("marks", marks))
         );
 
-        System.out.println("✅ Marks updated in DB!");
+        System.out.println("Marks updated in DB!");
     }
 
     // View all students
@@ -102,12 +102,12 @@ public class StudentServiceDB {
 
         Document student = collection.find(new Document("id", id)).first();
         if(student == null) {
-            System.out.println("❌ Student not found!");
+            System.out.println(" Student not found!");
             return;
         }
 
         collection.deleteOne(new Document("id", id));
-        System.out.println("✅ Student deleted from DB!");
+        System.out.println("Student deleted from DB!");
     }
 
     // Get scanner for MainDB input

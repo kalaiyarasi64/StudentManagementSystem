@@ -23,7 +23,7 @@ public class MainDB {
             try {
                 choice = Integer.parseInt(sc.nextLine());
             } catch (NumberFormatException e) {
-                System.out.println("❌ Invalid input! Enter number 1-5");
+                System.out.println(" Invalid input! Enter number 1-5");
                 continue;
             }
 
@@ -33,7 +33,7 @@ public class MainDB {
                 case 3 -> service.viewStudents();
                 case 4 -> service.deleteStudent();
                 case 5 -> System.out.println("Exiting...");
-                default -> System.out.println("❌ Invalid choice!");
+                default -> System.out.println(" Invalid choice!");
             }
         } while(choice != 5);
 
